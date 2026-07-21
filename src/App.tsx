@@ -16,6 +16,7 @@ import {
   HeartPulse,
   MessageCircle,
   ExternalLink,
+  Building2,
 } from 'lucide-react'
 import { useState } from 'react'
 
@@ -85,9 +86,9 @@ const PILLARS = [
 ]
 
 const CREDENTIALS = [
-  { icon: Award, label: 'Previously at Apollo Hospitals' },
-  { icon: Stethoscope, label: '12 Years as a Child Specialist' },
-  { icon: HeartPulse, label: '10 Years Serving Patancheru' },
+  { icon: Award, label: 'In Personal Practice Since 1994' },
+  { icon: Stethoscope, label: 'Corporate Wellness Head, Apollo Hospitals Jubilee Hills (2007–2014)' },
+  { icon: HeartPulse, label: 'Developed Apollo’s Student Wellness Program' },
 ]
 
 function WhatsAppCTA({
@@ -302,8 +303,8 @@ function Hero() {
               Wellness for Body, Mind &amp; Soul
             </h1>
             <p className="mt-6 max-w-xl text-balance text-lg leading-relaxed text-charcoal-soft">
-              Natural Healing · Holistic Care · Lasting Wellness — guided by Dr. Govindh Singh,
-              combining clinical excellence with preventative mind-body care.
+              Natural Healing · Holistic Care · Lasting Wellness — guided by Dr. T. Govindd Singh,
+              combining decades of clinical excellence with preventative mind-body care.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <WhatsAppCTA>
@@ -327,13 +328,13 @@ function Hero() {
                 <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10">
                   <Stethoscope size={36} strokeWidth={1.5} />
                 </div>
-                <p className="font-serif text-xl font-semibold">Dr. Govindh Singh</p>
+                <p className="font-serif text-xl font-semibold">Dr. T. Govindd Singh</p>
                 <p className="text-sm text-white/70">Portrait image goes here</p>
               </div>
             </div>
             <div className="absolute -bottom-6 -left-4 rounded-2xl bg-white px-6 py-4 shadow-card sm:-left-10">
-              <p className="font-serif text-2xl font-bold text-apollo">12+</p>
-              <p className="text-xs font-medium text-charcoal-soft">Years as a Child Specialist</p>
+              <p className="font-serif text-2xl font-bold text-apollo">Since 1994</p>
+              <p className="text-xs font-medium text-charcoal-soft">In Personal Practice</p>
             </div>
           </div>
         </div>
@@ -386,21 +387,28 @@ function About() {
               About the Doctor
             </div>
             <h2 className="text-balance font-serif text-3xl font-bold sm:text-4xl">
-              Dr. Govindh Singh
+              Dr. T. Govindd Singh
             </h2>
             <p className="mt-2 text-lg font-medium text-sage-light">
-              Previously at Apollo Hospitals · Child Specialist
+              In Personal Practice Since 1994 · Former Corporate Wellness Head, Apollo Hospitals
             </p>
             <p className="mt-6 leading-relaxed text-white/80">
-              With 12 years of experience as a child specialist — including time previously spent
-              at Apollo Hospitals — Dr. Govindh Singh has spent the past 10 years serving families
-              at a small clinic in Patancheru, building the kind of trusted, personal care that
-              only comes from staying close to the community he treats.
+              Dr. T. Govindd Singh has been in personal practice since 1994. Between 2007 and 2014,
+              he served as Corporate Wellness Head at Apollo Hospitals, Jubilee Hills, Hyderabad,
+              where he developed a student wellness program. He continues his personal practice
+              today, serving families in Patancheru with the same trusted, community-close care.
             </p>
             <p className="mt-4 leading-relaxed text-white/80">
               The Holistic Wellness initiative brings that same clinical discipline to a broader
               audience — combining evidence-based medical excellence with preventative mind-body
               care, for anyone ready to invest in lasting health rather than reactive treatment.
+            </p>
+            <p className="mt-4 leading-relaxed text-white/80">
+              Apart from his professional practice, he is also associated with Shiv Rahasya Trust, a
+              registered, active non-profit organization since 2012. Shiv Rahasya is a concept aimed
+              at bringing individuals together toward a collective awareness on health. Its core
+              activities include Bala Sewa, Gou Sewa, and Narayan Sewa, with sub-programs such as
+              Kanya Bhojan, an adolescent well-being program, and Baal Yoga.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -418,9 +426,17 @@ function About() {
 
           <div className="relative">
             <div className="aspect-square w-full overflow-hidden rounded-[2rem] bg-white/5 ring-1 ring-white/10">
-              {/* Swap for the real portrait/clinic photo when available. */}
-              <div className="flex h-full w-full items-center justify-center">
-                <Stethoscope size={64} strokeWidth={1} className="text-white/20" />
+              {/* Mock placeholder — no real clinic photo available yet. Swap
+                  for an actual clinic photo when you have one (e.g.
+                  src="/clinic.jpg"). Deliberately distinct from the Hero
+                  portrait (clinic building, not another headshot) so the
+                  doctor's photo only appears once on the page. */}
+              <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-10 text-center text-white/90">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10">
+                  <Building2 size={36} strokeWidth={1.5} />
+                </div>
+                <p className="font-serif text-xl font-semibold">The Clinic</p>
+                <p className="text-sm text-white/70">Clinic photo goes here</p>
               </div>
             </div>
           </div>
@@ -441,7 +457,7 @@ function Philosophy() {
           and natural healing.&rdquo;
         </blockquote>
         <p className="mt-4 text-sm font-medium uppercase tracking-widest text-sage">
-          — Dr. Govindh Singh
+          — Dr. T. Govindd Singh
         </p>
       </div>
     </section>
@@ -507,7 +523,7 @@ function ContactFooter() {
           Ready to Begin Your Wellness Journey?
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-balance text-white/70">
-          Reach out on WhatsApp and Dr. Govindh Singh's team will get back to you to schedule your
+          Reach out on WhatsApp and Dr. T. Govindd Singh's team will get back to you to schedule your
           consultation.
         </p>
         <div className="mt-8 flex flex-col items-center gap-4">
