@@ -234,7 +234,10 @@ function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-8 md:flex">
+        {/* Nav only appears at lg+ (1024px): at md (768px) a logo + 5 links +
+            CTA button doesn't reliably fit without cramping or wrapping on
+            tablets, so those sizes fall back to the hamburger menu instead. */}
+        <nav className="hidden items-center gap-6 lg:flex">
           {['Pillars', 'About', 'Philosophy', 'Clinic', 'Contact'].map((item) => (
             <a
               key={item}
@@ -246,7 +249,7 @@ function Header() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <WhatsAppCTA variant="dark" className="!px-5 !py-2.5 !text-sm">
             Book a Consultation
           </WhatsAppCTA>
@@ -255,7 +258,7 @@ function Header() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-apollo md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-apollo lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -263,7 +266,7 @@ function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-charcoal/5 bg-cream px-5 py-4 md:hidden">
+        <div className="border-t border-charcoal/5 bg-cream px-5 py-4 lg:hidden">
           <nav className="flex flex-col gap-4">
             {['Pillars', 'About', 'Philosophy', 'Clinic', 'Contact'].map((item) => (
               <a
@@ -328,7 +331,7 @@ function Hero() {
                 <p className="text-sm text-white/70">Portrait image goes here</p>
               </div>
             </div>
-            <div className="absolute -bottom-6 -left-6 rounded-2xl bg-white px-6 py-4 shadow-card sm:-left-10">
+            <div className="absolute -bottom-6 -left-4 rounded-2xl bg-white px-6 py-4 shadow-card sm:-left-10">
               <p className="font-serif text-2xl font-bold text-apollo">12+</p>
               <p className="text-xs font-medium text-charcoal-soft">Years as a Child Specialist</p>
             </div>
