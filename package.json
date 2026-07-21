@@ -2,7 +2,7 @@
   "name": "holistic-wellness",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://mesrikanthreddy.github.io/holistic-wellness/",
+  "homepage": "https://informatexy-internal.github.io/holistic-wellness/",
   "type": "module",
   "scripts": {
     "dev": "vite",
