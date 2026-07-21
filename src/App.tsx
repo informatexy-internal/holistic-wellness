@@ -31,8 +31,8 @@ const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponen
 
 const CONTACT = {
   phoneDisplay: '+91 88862 62901',
-  email: 'info@holisticwellness.com',
-  location: 'Patancheru, Hyderabad',
+  email: 'drtgovindsingh@gmail.com',
+  location: 'Patancheru & MIG, Hyderabad',
 }
 
 // Public WhatsApp Channel (broadcast/follow) — distinct from the wa.me
@@ -40,21 +40,31 @@ const CONTACT = {
 const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbDPMVy1t90e79JttK3o'
 const WHATSAPP_CHANNEL_NAME = 'Holistic Healing India'
 
-// Real, verified clinic listing — resolved from the Google Maps share link.
-// Reviews are intentionally NOT scraped/reproduced here: Google's review
-// text belongs to the reviewers, republishing it would sit outside Google's
-// terms, and any copy pasted in would go stale the moment it's written,
-// which defeats "real-time" anyway. The live embed + direct link below
-// always show the actual, current listing straight from Google itself.
-const CLINIC = {
-  // Google's own listing spells it "CHILDREEN'S" (likely a typo at
-  // registration) — worth correcting there directly if you can edit the
-  // listing. Shown here in title case for readability, name unchanged.
-  name: "Dr. Govind Childreen's Clinics",
-  mapsUrl: 'https://maps.app.goo.gl/t1U4jw2hdPWAYDiU7',
-  lat: 17.5311682,
-  lng: 78.2657278,
-}
+// Real, verified clinic listings — resolved from the Google Maps share
+// links. Reviews are intentionally NOT scraped/reproduced here: Google's
+// review text belongs to the reviewers, republishing it would sit outside
+// Google's terms, and any copy pasted in would go stale the moment it's
+// written, which defeats "real-time" anyway. The live embeds + direct
+// links below always show the actual, current listings straight from
+// Google itself. Each location uses whichever of lat/lng or address Google
+// resolved for it — the embed query accepts either.
+const CLINICS = [
+  {
+    // Google's own listing spells it "CHILDREEN'S" (likely a typo at
+    // registration) — worth correcting there directly if you can edit the
+    // listing. Shown here in title case for readability, name unchanged.
+    name: "Dr. Govind Childreen's Clinics — Patancheru",
+    mapsUrl: 'https://maps.app.goo.gl/t1U4jw2hdPWAYDiU7',
+    query: '17.5311682,78.2657278',
+    addressLine: 'Patancheru, Hyderabad',
+  },
+  {
+    name: "Dr. Govind Childreen's Clinics — MIG, Lingampally",
+    mapsUrl: 'https://maps.app.goo.gl/4EYCtpNvrwtgeEw97',
+    query: "Dr. Govind Childreen's Clinics, 1089, Old Mig Rd, MIG Colony, MIG Phase I, Lingampally, Hyderabad, Telangana 502032",
+    addressLine: 'MIG Colony, Lingampally, Hyderabad',
+  },
+]
 
 // ── Content ──────────────────────────────────────────────────────────────
 const PILLARS = [
@@ -396,7 +406,8 @@ function About() {
               Dr. T. Govindd Singh has been in personal practice since 1994. Between 2007 and 2014,
               he served as Corporate Wellness Head at Apollo Hospitals, Jubilee Hills, Hyderabad,
               where he developed a student wellness program. He continues his personal practice
-              today, serving families in Patancheru with the same trusted, community-close care.
+              today, serving families at his clinics in Patancheru and MIG, Lingampally, with the
+              same trusted, community-close care.
             </p>
             <p className="mt-4 leading-relaxed text-white/80">
               The Holistic Wellness initiative brings that same clinical discipline to a broader
@@ -408,7 +419,8 @@ function About() {
               registered, active non-profit organization since 2012. Shiv Rahasya is a concept aimed
               at bringing individuals together toward a collective awareness on health. Its core
               activities include Bala Sewa, Gou Sewa, and Narayan Sewa, with sub-programs such as
-              Kanya Bhojan, an adolescent well-being program, and Baal Yoga.
+              Kanya Bhojan, an adolescent well-being program, and Baal Yoga. Past initiatives
+              include a 5K run that brought children together in large groups to promote wellness.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -480,35 +492,42 @@ function ClinicReviews() {
             Find Us &amp; Read Real Reviews
           </h2>
           <p className="mt-4 text-balance text-charcoal-soft">
-            {CLINIC.name} — Patancheru, Hyderabad. See our current rating and reviews live on
-            Google Maps.
+            Two clinic locations in Hyderabad. See current ratings and reviews live on Google
+            Maps.
           </p>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-2xl border border-charcoal/5 bg-white shadow-card">
-          <iframe
-            title={`Map location for ${CLINIC.name}`}
-            src={`https://maps.google.com/maps?q=${CLINIC.lat},${CLINIC.lng}&z=16&output=embed`}
-            className="h-80 w-full sm:h-[26rem]"
-            style={{ border: 0 }}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-          <div className="flex flex-col items-center justify-between gap-4 border-t border-charcoal/5 p-6 sm:flex-row">
-            <div>
-              <p className="font-semibold text-apollo">{CLINIC.name}</p>
-              <p className="text-sm text-charcoal-soft">Patancheru, Hyderabad</p>
-            </div>
-            <a
-              href={CLINIC.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-sage-soft px-5 py-2.5 text-sm font-semibold text-sage transition-colors hover:bg-sage hover:text-white"
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          {CLINICS.map((clinic) => (
+            <div
+              key={clinic.name}
+              className="overflow-hidden rounded-2xl border border-charcoal/5 bg-white shadow-card"
             >
-              View &amp; Read Reviews on Google Maps
-              <ExternalLink size={16} />
-            </a>
-          </div>
+              <iframe
+                title={`Map location for ${clinic.name}`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic.query)}&z=15&output=embed`}
+                className="h-72 w-full"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-charcoal/5 p-6 sm:flex-row sm:items-center">
+                <div>
+                  <p className="font-semibold text-apollo">{clinic.name}</p>
+                  <p className="text-sm text-charcoal-soft">{clinic.addressLine}</p>
+                </div>
+                <a
+                  href={clinic.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-sage-soft px-5 py-2.5 text-sm font-semibold text-sage transition-colors hover:bg-sage hover:text-white"
+                >
+                  View &amp; Reviews
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
